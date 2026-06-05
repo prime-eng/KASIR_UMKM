@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* --- 1. KONFIGURASI GLOBAL & RESET --- */
+@layer base {
+  :root {
+    /* Menggunakan font korporat yang lebih tajam dan modern */
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    /* bg-slate-50 memberikan kesan clean, bukan sekadar putih biasa */
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* --- 2. KOMPONEN UI PROFESIONAL --- */
+@layer components {
+  /* Glassmorphism yang diperhalus (Modern Professional) */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
+
+  /* Standar Card untuk Admin & Kasir */
+  .card-pro {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-200;
+  }
+
+  /* Input Field yang rapi dan fokus */
+  .input-pro {
+    @apply w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400 text-sm;
+  }
+
+  /* Tombol Utama (Indigo Corporate) */
+  .btn-pro {
+    @apply bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-indigo-700 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2;
+  }
+}
+
+/* --- 3. LOGIKA PRINT (FIXED & OPTIMIZED) --- */
+@media print {
+  /* Sembunyikan semua elemen UI agar tidak boros kertas */
+  body * {
+    visibility: hidden;
+  }
+
+  /* Tampilkan area struk saja */
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+
+  /* Setup posisi untuk Printer Thermal */
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 10px; /* Jeda sedikit agar tidak terpotong pisau printer */
+    background-color: white;
+  }
+
+  /* Reset margin browser */
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  /* Force font-weight & color agar tajam di printer thermal */
+  #print-area p, 
+  #print-area span, 
+  #print-area h2,
+  #print-area div {
+    color: #000 !important;
+    font-family: 'Courier New', Courier, monospace !important; /* Standar struk kasir */
+  }
+}
+
+/* --- 4. CUSTOM SCROLLBAR (CLEAN LOOK) --- */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
